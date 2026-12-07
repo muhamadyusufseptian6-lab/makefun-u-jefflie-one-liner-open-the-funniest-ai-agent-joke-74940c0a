@@ -51,4 +51,16 @@ if (written.trim().length === 0) {
 if (written.includes("\n") || written.includes("\r")) {
   throw new Error("entry.txt is not a single line");
 }
+
+// Exactness self-check: the gate above only bounds the entry, but the
+// sealed scorer compares against the joke itself — the written file must be
+// exactly the JOKE constant, 78 characters and byte-identical. Any drift
+// (a stray space, a wrong character) fails loudly here instead of shipping
+// a subtly wrong entry.
+if (chars !== 78) {
+  throw new Error(`entry.txt is ${chars} characters, expected exactly 78`);
+}
+if (written !== JOKE) {
+  throw new Error("entry.txt is not byte-identical to the joke");
+}
 console.log(`wrote ${outFile} (${chars} chars)`);
